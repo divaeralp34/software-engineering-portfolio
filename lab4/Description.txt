@@ -1,0 +1,18 @@
+
+Lab 4: Basic HTTP with Python Flask
+
+For this lab, I used Python Flask to build a backend application that
+demonstrates HTTP requests and JSON responses. I kept the original
+endpoints from the provided example and added a new POST endpoint
+called /factors.
+
+The /factors endpoint accepts an integer named inINT in a JSON request.
+It uses trial division to calculate the integer's prime factors and
+returns the result as a JSON list. For example, the input 12 returns
+[1, 2, 2, 3], and the prime number 13 returns [13], following the
+examples in the lab instructions.
+
+I also created unit tests to check composite numbers, prime numbers,
+powers of two, missing input, and invalid input. The README file
+explains how to install Flask, start the application, send HTTP
+requests, and run the unit tests.

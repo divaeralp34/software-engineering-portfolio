@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Home')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: nav}"></header>
+
+<main class="page home">
+    <section class="intro">
+        <h1>Read the statement. Decide if it is true.</h1>
+        <p class="lede">
+            <span th:text="${totalQuestions}">23</span> statements about the solar system, Java and Spring Boot.
+            After every answer you see why it was right or wrong, and at the end you can replay just the ones you missed.
+        </p>
+
+        <div class="resume" th:if="${inProgress}">
+            <p>
+                <strong th:text="${quiz.playerName}">Player</strong>, you have a quiz in progress:
+                question <span th:text="${quiz.currentNumber}">3</span> of <span th:text="${quiz.total}">10</span>.
+            </p>
+            <a class="btn btn-primary" th:href="@{/quiz}">Continue quiz</a>
+        </div>
+    </section>
+
+    <section class="card setup">
+        <h2>Start a quiz</h2>
+        <form th:action="@{/quiz/start}" method="post">
+            <div class="field">
+                <label for="name">Your name</label>
+                <input type="text" id="name" name="name" maxlength="20" placeholder="Anonymous" autocomplete="nickname">
+            </div>
+            <div class="field">
+                <label for="category">Topic</label>
+                <select id="category" name="category">
+                    <option value="ALL">All topics</option>
+                    <option th:each="c : ${categories}"
+                            th:value="${c.name()}"
+                            th:text="${c.label} + ' (' + ${counts.get(c.name())} + ')'">Solar system (8)</option>
+                </select>
+            </div>
+            <div class="field">
+                <label for="count">Number of questions</label>
+                <input type="number" id="count" name="count" min="1" th:max="${totalQuestions}" value="10">
+                <p class="hint">If a topic has fewer questions than you ask for, you get all of them.</p>
+            </div>
+            <button type="submit" class="btn btn-primary">Start quiz</button>
+        </form>
+    </section>
+</main>
+
+<footer th:replace="~{fragments/layout :: foot}"></footer>
+</body>
+</html>

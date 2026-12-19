@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Results')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: nav}"></header>
+
+<main class="page results">
+    <section class="summary">
+        <p class="who">
+            <span th:text="${quiz.playerName}">Player</span> &middot; <span th:text="${quiz.categoryLabel}">All topics</span>
+            <span class="badge" th:if="${quiz.practice}">Practice round</span>
+        </p>
+        <h1 class="big-score" th:text="${quiz.score} + ' / ' + ${quiz.total}">7 / 10</h1>
+        <p class="verdict"><span th:text="${quiz.verdict}">Good work</span>, <span th:text="${quiz.percentage}">70</span>% correct.</p>
+        <p class="meta">Longest streak: <strong th:text="${quiz.bestStreak}">4</strong></p>
+        <ol class="pips" aria-label="Your answers">
+            <li th:each="state : ${quiz.pips}" th:classappend="${state}"></li>
+        </ol>
+        <p class="meta" th:if="${quiz.practice}">Practice rounds are not added to the leaderboard.</p>
+        <p class="meta" th:unless="${quiz.practice}">Your score was added to the <a th:href="@{/leaderboard}">leaderboard</a>.</p>
+
+        <div class="actions">
+            <form th:if="${missedCount gt 0}" th:action="@{/quiz/retry-missed}" method="post">
+                <button type="submit" class="btn btn-primary"
+                        th:text="'Replay the ' + ${missedCount} + (${missedCount == 1} ? ' question' : ' questions') + ' I missed'">Replay missed</button>
+            </form>
+            <form th:action="@{/quiz/restart}" method="post">
+                <button type="submit" class="btn" th:classappend="${missedCount == 0} ? 'btn-primary'">New quiz</button>
+            </form>
+        </div>
+    </section>
+
+    <section class="review">
+        <h2>Review</h2>
+        <ul class="review-list">
+            <li th:each="r, st : ${quiz.records}" class="review-item" th:classappend="${r.correct} ? 'right' : 'wrong'">
+                <p class="review-q" th:text="${r.question.text}">Statement</p>
+                <p class="review-a">
+                    <span th:if="${r.correct}">You answered <strong th:text="${r.givenAnswerLabel}">True</strong>. Correct.</span>
+                    <span th:unless="${r.correct}">
+                        You answered <strong th:text="${r.givenAnswerLabel}">True</strong>. The answer is
+                        <strong th:text="${r.question.answerLabel}">False</strong>.
+                    </span>
+                </p>
+                <p class="review-why" th:text="${r.question.explanation}">Explanation</p>
+            </li>
+        </ul>
+    </section>
+</main>
+
+<footer th:replace="~{fragments/layout :: foot}"></footer>
+</body>
+</html>

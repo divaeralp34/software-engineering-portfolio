@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(title)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${title} + ' | True or False'">True or False</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header th:fragment="nav" class="topbar">
+    <a class="brand" th:href="@{/}">True or False</a>
+    <nav>
+        <a th:href="@{/}">Home</a>
+        <a th:href="@{/leaderboard}">Leaderboard</a>
+    </nav>
+</header>
+<footer th:fragment="foot" class="footer">
+    <p>CSE 2102 week 9 &middot; Spring Boot with Thymeleaf</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Leaderboard')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: nav}"></header>
+
+<main class="page board">
+    <h1>Leaderboard</h1>
+    <p class="lede">The ten best finished quizzes since the server started. Practice rounds are not counted.</p>
+
+    <div class="empty card" th:if="${#lists.isEmpty(entries)}">
+        <p>No scores yet. Finish a quiz and yours will be the first.</p>
+        <a class="btn btn-primary" th:href="@{/}">Start a quiz</a>
+    </div>
+
+    <div class="table-wrap" th:unless="${#lists.isEmpty(entries)}">
+        <table>
+            <thead>
+            <tr>
+                <th scope="col">Rank</th>
+                <th scope="col">Player</th>
+                <th scope="col">Score</th>
+                <th scope="col">Topic</th>
+                <th scope="col">Finished</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="e, st : ${entries}">
+                <td th:text="${st.count}">1</td>
+                <td th:text="${e.name}">Ada</td>
+                <td><span th:text="${e.score} + ' / ' + ${e.total}">8 / 10</span>
+                    <span class="muted" th:text="'(' + ${e.percentage} + '%)'">(80%)</span></td>
+                <td th:text="${e.categoryLabel}">All topics</td>
+                <td th:text="${e.when}">Nov 21, 10:30</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: foot}"></footer>
+</body>
+</html>

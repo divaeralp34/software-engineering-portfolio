@@ -1,0 +1,21 @@
+# Build output
+target/
+
+# IDE / editor
+.idea/
+.vscode/
+*.iml
+.classpath
+.project
+.settings/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Local secrets/config and logs
+.env
+*.log
+
+# Lab screen recordings (submitted separately, too large for the repo)
+*.mp4

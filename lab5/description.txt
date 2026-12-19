@@ -1,0 +1,26 @@
+Flask Publish-Subscribe Lab
+
+For this lab, I implemented a REST-based publish-subscribe system using Python and Flask.
+
+The publisher stores subscribers in a Python dictionary. Each subscriber is identified
+by a name, which is used as the dictionary key, and a URL, which is stored as the value.
+
+The application provides four REST endpoints:
+
+1. Add subscriber (POST): Receives a subscriber's name and URL and stores them in the
+   publisher's dictionary.
+2. Delete subscriber (DELETE): Receives only the subscriber's name and removes that
+   subscriber from the dictionary. If the name is not found, the application returns
+   a not-found response.
+3. List subscribers (GET): Returns all registered subscriber names and URLs as JSON.
+4. Update and notify (POST): Updates the published subject and prints a notification
+   for each subscriber currently registered with the publisher.
+
+I also created unit tests using Python's unittest framework and Flask's test client.
+The tests check adding, listing, deleting, handling a missing subscriber, and updating
+the subject and notifying subscribers.
+
+The application is intended to run in GitHub Codespaces. Curl is used from a second
+terminal to send HTTP requests to the Flask server. Notifications are printed by the
+backend, as allowed by the lab instructions; the application does not send real HTTP
+requests to subscriber URLs.

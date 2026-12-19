@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Question')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: nav}"></header>
+
+<main class="page quiz">
+    <div class="quiz-head">
+        <p class="count">
+            Question <strong th:text="${quiz.currentNumber}">1</strong> of <span th:text="${quiz.total}">10</span>
+        </p>
+        <p class="tally">
+            Score <strong th:text="${quiz.score}">0</strong>
+            <span class="streak" th:if="${quiz.streak ge 2}" th:text="'Streak ' + ${quiz.streak}">Streak 2</span>
+            <span class="badge" th:if="${quiz.practice}">Practice round</span>
+        </p>
+    </div>
+
+    <ol class="pips" aria-label="Progress">
+        <li th:each="state, st : ${quiz.pips}"
+            th:classappend="${state}"
+            th:attr="aria-label=${'Question ' + (st.index + 1) + ': ' + state}"></li>
+    </ol>
+
+    <section class="statement card">
+        <p class="chip" th:text="${quiz.currentQuestion.category.label}">Solar system</p>
+        <p class="statement-text" th:text="${quiz.currentQuestion.text}">Earth is the third planet from the Sun.</p>
+    </section>
+
+    <p class="alert" role="alert" th:if="${error}" th:text="${error}">Choose True or False.</p>
+
+    <!-- Step 1: the player has not answered yet -->
+    <form th:unless="${quiz.awaitingNext}" th:action="@{/quiz/answer}" method="post" class="choices">
+        <button type="submit" name="answer" value="true" class="choice choice-true" id="answer-true">
+            <span class="word">True</span>
+            <kbd>T</kbd>
+        </button>
+        <button type="submit" name="answer" value="false" class="choice choice-false" id="answer-false">
+            <span class="word">False</span>
+            <kbd>F</kbd>
+        </button>
+    </form>
+
+    <!-- Step 2: feedback, then next question -->
+    <section th:if="${quiz.awaitingNext}" class="feedback" th:classappend="${quiz.lastRecord.correct} ? 'right' : 'wrong'">
+        <h2 th:if="${quiz.lastRecord.correct}">Correct</h2>
+        <h2 th:unless="${quiz.lastRecord.correct}"
+            th:text="'Not quite. The answer is ' + ${quiz.currentQuestion.answerLabel} + '.'">Not quite.</h2>
+        <p th:text="${quiz.currentQuestion.explanation}">Explanation</p>
+        <form th:action="@{/quiz/next}" method="post">
+            <button type="submit" class="btn btn-primary" id="next-button"
+                    th:text="${quiz.lastQuestion} ? 'See results' : 'Next question'">Next question</button>
+            <kbd class="hint-key">Enter</kbd>
+        </form>
+    </section>
+</main>
+
+<footer th:replace="~{fragments/layout :: foot}"></footer>
+<script th:src="@{/js/quiz.js}"></script>
+</body>
+</html>
