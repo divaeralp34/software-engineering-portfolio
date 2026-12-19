@@ -74,6 +74,3 @@ Run all tests:
 ./mvnw test
 ```
 (If `./mvnw` says permission denied, run `chmod +x mvnw`, or use `mvn` if Maven is installed.)
-
-## Video
-`demo-video.mp4` in the root of this zip.

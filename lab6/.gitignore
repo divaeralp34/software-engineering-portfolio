@@ -17,5 +17,3 @@ Thumbs.db
 .env
 *.log
 
-# Lab screen recordings (submitted separately, too large for the repo)
-*.mp4

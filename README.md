@@ -28,7 +28,3 @@ See each project's README for run instructions and endpoint examples.
 ## Architecture and design overview
 
 The projects progress from small object-oriented Java models to web APIs and a server-rendered web application. Labs 1–3 use interface-based polymorphism and a simple factory; Labs 4–5 use Flask route handlers to expose HTTP operations; Lab 6 separates a Spring REST controller from a validation service layer; Lab 7 follows MVC, with Spring MVC controllers, model/domain classes, and Thymeleaf templates.
-
-## Video overview
-
-The required video is not included because no final portfolio overview recording was provided in the uploads. Use [`VIDEO_SCRIPT.md`](VIDEO_SCRIPT.md) to record a single overview of no more than three minutes and place it at the portfolio root as `portfolio-overview.mp4` before submission.
