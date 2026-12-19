@@ -1,0 +1,48 @@
+[
+  {
+    "id": 1,
+    "question": "What is the capital of Connecticut?",
+    "answers": [
+      { "answer": "Stamford", "isCorrect": false },
+      { "answer": "Storrs", "isCorrect": false },
+      { "answer": "Hartford", "isCorrect": true }
+    ]
+  },
+  {
+    "id": 2,
+    "question": "What is the square root of 16?",
+    "answers": [
+      { "answer": "4", "isCorrect": true },
+      { "answer": "8", "isCorrect": false },
+      { "answer": "16", "isCorrect": false }
+    ]
+  },
+  {
+    "id": 3,
+    "question": "What type of number is 101?",
+    "answers": [
+      { "answer": "prime", "isCorrect": true },
+      { "answer": "composite", "isCorrect": false },
+      { "answer": "neither", "isCorrect": false },
+      { "answer": "both", "isCorrect": false }
+    ]
+  },
+  {
+    "id": 4,
+    "question": "Which animal is the UConn mascot?",
+    "answers": [
+      { "answer": "Husky", "isCorrect": true },
+      { "answer": "Bobcat", "isCorrect": false },
+      { "answer": "Wolverine", "isCorrect": false }
+    ]
+  },
+  {
+    "id": 5,
+    "question": "Which React hook adds state to a function component?",
+    "answers": [
+      { "answer": "useState", "isCorrect": true },
+      { "answer": "useEffect", "isCorrect": false },
+      { "answer": "useRef", "isCorrect": false }
+    ]
+  }
+]
