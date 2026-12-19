@@ -10,6 +10,3 @@ Results
 Maven successfully compiled the project and ran the tests. This lab helped me understand how Maven organizes a Java project and makes it easier to build and test code without having to manage every step manually.
 Conclusion
 Overall, this lab gave me practical experience using Maven with an existing Java project. I learned how the pom.xml file is used to configure a project and how Maven commands can be used to compile code and run tests.
-AI Prompts: Whats maven?
-How to record video?
-Where to download maven?

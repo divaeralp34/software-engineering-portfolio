@@ -46,13 +46,3 @@ PizzaStore
        |
        +-- contains PizzaFactory
        +-- orders and processes pizzas
-
-AI PROMPTS
-
-"Explain the Factory Pattern."
-
-"Create a pizza factory." -- I didn't use the answer for this directly, I asked to learn.
-
-"Create JUnit 4 tests for the pizza factory." -- Test, Lab Report and README are from CHATGPT.
-
-"Help me create the README and LAB REPORT."    
